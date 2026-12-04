@@ -10,3 +10,9 @@
 <script src="{{ $prodJs.RelPermalink }}" integrity="{{ $prodJs.Data.Integrity }}"></script>
 {{- end }}
 {{- end }}
+{{- if .Store.Get "hasMermaid" }}
+<script type="module">
+  import mermaid from 'https://cdnjs.cloudflare.com/ajax/libs/mermaid/12.2.0/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true });
+</script>
+{{- end }}
