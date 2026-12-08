@@ -19,16 +19,22 @@ jobs:
           sed -i'' 's, See \[api/\](api) for details.,,' content/releases.md
           sed -i'' 's,^### GRPC API,### GRPC API {#grpc},' content/releases.md
           sed -i'' 's,\./docs/,https://github.com/containerd/containerd/blob/main/docs/,' content/releases.md
+      - name: Update latest version in config.toml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          latest=$(gh release view -R containerd/containerd --json tagName -q .tagName)
+          sed -i'' "s/^latest = \".*\"$/latest = \"${latest#v}\"/" config.toml
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: |
-            keep releases.md in sync with containerd/containerd
+            keep releases.md and latest version in sync with containerd/containerd
 
             Signed-off-by: Samuel Karp <samuelkarp+automated@google.com>
           committer: Samuel Karp <samuelkarp@google.com>
           author: Samuel Karp <samuelkarp+automated@google.com>
-          title: Automated RELEASES.md sync update
-          body: This is an auto-generated PR to sync updates in the main containerd project's RELEASES.md file.
+          title: Automated RELEASES.md and latest version sync update
+          body: This is an auto-generated PR to sync updates in the main containerd project's RELEASES.md file and the latest release version in config.toml.
           branch: dep-updates
