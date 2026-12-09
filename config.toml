@@ -36,7 +36,7 @@ features = [
 ]
 
 [params.versions]
-latest = "2.4.0"
+latest = "2.4.3"
 latestdir = "2.4"
 all = ["2.4", "2.3", "2.2", "2.1", "1.7", "main"]
 
