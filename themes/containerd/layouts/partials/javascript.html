@@ -10,3 +10,10 @@
 <script src="{{ $prodJs.RelPermalink }}" integrity="{{ $prodJs.Data.Integrity }}"></script>
 {{- end }}
 {{- end }}
+{{- if .Store.Get "hasMermaid" }}
+{{- $mermaid := resources.FromString "js/mermaid.min.js" (readFile "node_modules/mermaid/dist/mermaid.min.js") | fingerprint }}
+<script src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true });
+</script>
+{{- end }}
