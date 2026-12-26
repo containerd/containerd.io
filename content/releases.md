@@ -686,3 +686,4 @@ more quickly.
 | [gRPC Shim](https://github.com/containerd/containerd/pull/8052)                        | containerd v1.7 | containerd v2.0          |
 | [CRI Runtime Specific Snapshotter](https://github.com/containerd/containerd/pull/6899) | containerd v1.7 | containerd v2.0          |
 | [CRI Support for User Namespaces](https://github.com/containerd/containerd/blob/main/docs/user-namespaces/README.md)                    | containerd v1.7 | containerd v2.0          |
+| [Pause-less runc Sandbox Shim](https://github.com/containerd/containerd/blob/main/docs/sandbox-api.md#pause-less-runc-shim)             | containerd v2.5 | _TBD_                    |
